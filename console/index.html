@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>808 Agents — SuperAGI · CoGPT · Hermes · Viktor · OpenClaw</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0f1a'/><text x='50%25' y='56%25' text-anchor='middle' font-size='34' font-family='monospace' fill='%2322d3ee'>808</text></svg>" />
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">808</div>
+      <div>
+        <div class="brand-title">Agents</div>
+        <div class="brand-sub">tap &amp; app cockpit</div>
+      </div>
+    </div>
+
+    <nav id="agentList" class="agent-list" aria-label="Agents"></nav>
+
+    <div class="side-section">
+      <div class="side-title">Workspace</div>
+      <div id="sessionInfo" class="muted small">connecting…</div>
+    </div>
+
+    <div class="side-section">
+      <button id="resetBtn" class="ghost-btn">New chat</button>
+      <button id="workflowsBtn" class="ghost-btn">Workflows</button>
+    </div>
+
+    <div class="side-foot">
+      <label class="toggle">
+        <input type="checkbox" id="autoApprove" />
+        <span>Auto-approve tools</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="streamMode" checked />
+        <span>Stream output</span>
+      </label>
+      <div class="muted tiny">Local daemon · offline-first</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="who">
+        <span id="agentDot" class="dot"></span>
+        <div>
+          <div id="agentName" class="agent-name">SuperAGI</div>
+          <div id="agentPower" class="agent-power muted small">Bridge — apps ↔ terminal</div>
+        </div>
+      </div>
+      <div class="status" id="statusBar">ready</div>
+    </header>
+
+    <section id="messages" class="messages" aria-live="polite"></section>
+
+    <footer class="composer">
+      <div id="toolStrip" class="tool-strip hidden"></div>
+      <div class="input-row">
+        <textarea id="input" rows="1" placeholder="Ask anything — try &quot;list files&quot;, &quot;run git status&quot;, or &quot;what can you do?&quot;" autofocus></textarea>
+        <button id="sendBtn" class="send-btn" title="Send (Ctrl/Cmd+Enter)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <div class="composer-hint muted tiny">
+        <span id="hintText">Shift+Enter for newline · Ctrl/⌘+Enter to send · local daemon at /api</span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<dialog id="workflowsDialog" class="dialog">
+  <h3>Automation workflows</h3>
+  <div id="workflowsList" class="workflows-list"></div>
+  <menu>
+    <button id="closeWorkflows" class="ghost-btn">Close</button>
+  </menu>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "superagi-terminal-assistant",
+  "version": "1.0.0",
+  "description": "SuperAGI — a personal terminal assistant that lives between your apps and terminal. Agentic file, shell, git, network, app and automation tools with DevSecOps guardrails.",
+  "type": "commonjs",
+  "bin": {
+    "superagi": "bin/superagi.js",
+    "sagi": "bin/superagi.js"
+  },
+  "scripts": {
+    "start": "node bin/superagi.js chat",
+    "chat": "node bin/superagi.js chat",
+    "serve": "node bin/superagi.js serve",
+    "run": "node bin/superagi.js run",
+    "cogpt": "node bin/superagi.js cogpt"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

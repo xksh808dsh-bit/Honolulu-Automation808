@@ -1,0 +1,17 @@
+# SuperAGI runtime artifacts
+superagi/logs/
+superagi/memory/history.jsonl
+superagi/memory/relay.jsonl
+superagi/state/
+superagi/plans/
+superagi/briefs/
+superagi/jobs.json
+superagi/node_modules/
+
+# General
+node_modules/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example

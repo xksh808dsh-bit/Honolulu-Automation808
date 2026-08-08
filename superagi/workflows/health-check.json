@@ -1,0 +1,10 @@
+{
+  "name": "health-check",
+  "description": "Report repo status, git state and disk usage. Used by SuperAGI and CoGPT as a safe first workflow.",
+  "steps": [
+    { "id": "whoami", "uses": "shell.exec", "with": { "command": "pwd && whoami" } },
+    { "id": "git",    "uses": "shell.exec", "with": { "command": "git status --short --branch" } },
+    { "id": "files",  "uses": "shell.exec", "with": { "command": "ls -la" } },
+    { "id": "disk",   "uses": "shell.exec", "with": { "command": "df -h ." } }
+  ]
+}

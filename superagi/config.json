@@ -1,0 +1,41 @@
+{
+  "llm": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://api.openai.com/v1",
+    "model": "gpt-4o-mini",
+    "apiKeyEnv": "SUPERAGI_LLM_KEY",
+    "temperature": 0.2,
+    "maxTokens": 4096,
+    "stream": true
+  },
+  "localFallback": true,
+  "runtime": {
+    "workspaceRoot": "..",
+    "cwd": "..",
+    "server": {
+      "host": "127.0.0.1",
+      "port": 7777,
+      "cors": true,
+      "authTokenEnv": "SUPERAGI_TOKEN"
+    }
+  },
+  "security": {
+    "mode": "approve",
+    "requireApprovalFor": ["shell", "fs.write", "fs.edit", "fs.remove", "fs.move", "network.fetch", "app.open"],
+    "scanAllowlist": [],
+    "allowedShellCommands": ["ls", "pwd", "cat", "head", "tail", "grep", "rg", "find", "git", "node", "npm", "npx", "python", "python3", "echo", "wc", "diff", "mkdir", "npm test", "npm run", "node --check"],
+    "deniedShellCommands": ["rm -rf /", "mkfs", "dd", "shutdown", "reboot", "curl * | sh", "wget * | sh"],
+    "blockedPaths": ["**/.ssh/**", "**/.gnupg/**", "**/etc/shadow", "**/.env"],
+    "maxOutputBytes": 20000,
+    "shellTimeoutMs": 30000,
+    "auditLog": "logs/audit.jsonl"
+  },
+  "memory": {
+    "path": "memory/history.jsonl",
+    "maxContextMessages": 20
+  },
+  "automation": {
+    "workflowsDir": "workflows",
+    "jobsFile": "jobs.json"
+  }
+}
