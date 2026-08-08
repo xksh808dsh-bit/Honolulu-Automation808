@@ -1,133 +1,211 @@
-<div align="center">
-  <h1><b>Puter Multi-LLM + Uni LLM AI Chatbot</b></h1>
-</div>
+# 808 Agents — SuperAGI · Genspark CoGPT · Hermes808 · Viktor808 · OpenClaw808
 
+Five local-first AI agents that live between your apps and your terminal, built on
+one shared core and shipped as a **zero-install, offline-first, tap-and-app** package.
 
+- **No `npm install`.** Pure Node.js 18+ standard library — runs anywhere Node runs.
+- **No API key required.** A local rule-based fallback is included; plug in any
+  OpenAI-compatible LLM (OpenAI, Puter, Ollama, OpenRouter, Together, Groq, …) via
+  `SUPERAGI_LLM_KEY` + `config.json` whenever you want full intelligence.
+- **Your files never leave the machine** unless you call a network tool or point
+  the agent at a remote LLM. Everything is audited to `superagi/logs/audit.jsonl`.
 
+| Agent | Role | Super power |
+|---|---|---|
+| **SuperAGI** | Personal terminal assistant — the bridge between apps ↔ terminal | **Bridge** — register apps, emit events, inspect the daemon |
+| **Genspark CoGPT** | File & integrated-automation engineer / architect / full DevSecOps | **Forge** — plan → scaffold → lint → test → audit |
+| **Hermes808** | Messenger & integration super-agent | **Relay** — notify, webhook, RSS, broadcast, schedule |
+| **Viktor808** | Deploy / release / red-team vanguard | **Vanguard** — deploy, release, rollback, port-scan, load-test, headers |
+| **OpenClaw808** | Open-source research claw | **Harvest** — fetch, crawl same-origin, web search, compile briefs |
 
+Each agent shares a core tool set (fs read/write/edit/search, shell, git, memory,
+network fetch, app open, automation workflows) and adds its own skill pack on top.
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=KrupalWarale&repo=Free-unlimited-MultiLLM-chatbot-Puter.js&theme=radical" />
-</p>
+---
 
-<p align="center">
-  <img src="https://img.shields.io/github/stars/KrupalWarale/Free-unlimited-MultiLLM-chatbot-Puter.js?style=social" />
-  <img src="https://img.shields.io/github/forks/KrupalWarale/Free-unlimited-MultiLLM-chatbot-Puter.js?style=social" />
-</p>
+## Tap-and-app (easiest)
 
+Requires [Node.js 18+](https://nodejs.org).
 
+```bash
+node tap.js
+```
 
-This repository contains a powerful, free, and unlimited multi-LLM chatbot built entirely with front-end technologies using **Puter.js**. Chat with over 35 of the world's leading AI models simultaneously, compare their responses in real-time, and switch seamlessly between a multi-model grid and a focused single-chat experience. No backend, no API keys, no setup required.
+That single command:
 
-## Features
+1. Starts the **SuperAGI daemon** on `http://127.0.0.1:7777`.
+2. Starts the **agent cockpit** on `http://127.0.0.1:7778` and opens it in your browser.
+3. The cockpit proxies `/api/*` to the daemon, so no CORS, no setup.
 
-*   **Massive Multi-LLM Comparison**: Chat with over 35 models at once in an "All-in-One" grid view.
-*   **Single Chat Mode**: Focus on a conversation with a single, selectable large language model.
-*   **Real-Time Streaming**: Watch responses from all models generate simultaneously.
-*   **Customizable Parameters**: Adjust `Max Tokens` and `Temperature` for all models from the settings panel.
-*   **Model Management**: Enable or disable individual models in the grid from the settings panel.
-*   **Responsive Design**: A clean, modern UI that works seamlessly on desktop and mobile devices.
-*   **Zero Backend**: Runs entirely in the browser thanks to the Puter.js platform.
+Double-click alternatives (no terminal needed):
 
-## Supported Models
+- **macOS** — double-click `tap.command`
+- **Windows** — double-click `tap.bat`
+- **Linux** — run `./tap.sh`
 
-This chatbot provides access to a vast array of models, including:
+In the cockpit, pick an agent on the left and start typing. Try:
 
-*   **OpenAI**: GPT-4o, GPT-4o Mini, GPT-5 series
-*   **Anthropic**: Claude 3.5 Sonnet, Claude Opus 4
-*   **Google**: Gemini 2.0 Flash, Gemini 1.5 Flash, Gemma 2
-*   **Meta**: Llama 3.1 (8B, 70B, 405B)
-*   **Mistral**: Mistral Large, Pixtral, Codestral
-*   **And over 20 more!**
+- `list files`
+- `git status`
+- `lint the workspace` (CoGPT)
+- `port scan 7770 to 7800` (Viktor)
+- `list bridge endpoints` (SuperAGI)
+- `run the health-check workflow`
 
-## Quick Start
-<br>
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/4ba38a1e-1b62-4628-99b9-5771a3eaa1a4" width="600" />
-</p>
-<br>
+---
 
+## Terminal usage
 
-Since this is a client-side application, you can run it directly in your browser.
+```bash
+# interactive chat (SuperAGI)
+node superagi/bin/superagi.js
 
-**Option 1: Open the HTML file**
+# one-shot
+node superagi/bin/superagi.js run "read README.md"
 
-1.  Clone this repository:
-    ```bash
-    git clone https://github.com/KrupalWarale/Free-unlimited-MultiLLM-chatbot-Puter.js.git
-    ```
-2.  Navigate to the project directory:
-    ```bash
-    cd Free-unlimited-MultiLLM-chatbot-Puter.js
-    ```
-3.  Open the `index.html` file in a modern web browser (like Chrome, Firefox, or Edge).
+# pick an agent: superagi | cogpt | hermes | viktor | openclaw
+node superagi/bin/superagi.js viktor run "scan ports 1 to 1024"
+node superagi/bin/superagi.js cogpt run "lint the workspace"
+node superagi/bin/superagi.js hermes run "list workflows"
 
-**Option 2: Run with the local server**
+# start just the HTTP daemon (apps and the browser console both speak to it)
+node superagi/bin/superagi.js serve --port 7777
+```
 
-1.  Ensure you have [Node.js](https://nodejs.org/) installed.
-2.  Clone the repository and navigate into the directory.
-3.  Start the local server:
-    ```bash
-    node server.js / npm start / npm run dev / python -m http.server 8000
-    ```
-4.  Open your browser and go to `http://localhost:3000`.
+In a chat session:
 
-## How to Use
+- `/reset` — start a new conversation
+- `/approve all` — auto-approve tool calls (useful when you trust the plan)
+- `/approve ask` — prompt before every dangerous tool (default in TTY)
+- `exit` / Ctrl+D — leave
 
-1.  **Select a Mode**: Use the left sidebar to switch between `All-in-One Chat` (grid view) and `Single LLM Chat`.
-2.  **Send a Message**: Type your prompt in the input area at the bottom. Use `Shift+Enter` for a new line. Click "Send" or press `Ctrl+Enter` to submit.
-3.  **Adjust Settings**: Click the settings icon in the sidebar to open the settings panel. Here you can:
-    *   Adjust `Max Tokens` and `Temperature`.
-    *   Toggle individual AI models on or off for the grid view.
-4.  **Toggle Sidebar**: On smaller screens, use the hamburger menu to expand or collapse the sidebar.
+---
 
-## Project Structure
+## HTTP API (apps ↔ terminal bridge)
+
+The daemon exposes a small JSON API. Used by the cockpit and by anything else
+you want to wire in:
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/healthz` | service status |
+| POST | `/v1/chat` | `{ message, persona, stream? }` — run the agent loop |
+| GET | `/v1/workflows` | list automation workflows |
+| POST | `/v1/workflows/:name/run` | execute a workflow |
+| GET | `/v1/session` | current session info |
+| POST | `/v1/reset` | reset conversation |
+| GET | `/v1/approvals` | pending approval (when `SUPERAGI_APPROVE=1`) |
+| POST | `/v1/approvals` | approve/deny a pending tool call |
+
+Set `SUPERAGI_TOKEN` to require `Authorization: Bearer <token>`.
+
+### Curl example
+
+```bash
+curl -s -X POST http://127.0.0.1:7777/v1/chat \
+  -H 'content-type: application/json' \
+  -d '{"message":"list files","persona":"superagi"}'
+```
+
+Streaming (SSE) is supported — pass `"stream": true`.
+
+---
+
+## Adding a real LLM
+
+Edit `superagi/config.json`:
+
+```json
+{
+  "llm": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://api.openai.com/v1",
+    "model": "gpt-4o-mini",
+    "apiKeyEnv": "SUPERAGI_LLM_KEY",
+    "stream": true
+  }
+}
+```
+
+Then set the key:
+
+```bash
+export SUPERAGI_LLM_KEY=sk-...
+```
+
+Any OpenAI-compatible endpoint works — Ollama (`http://127.0.0.1:11434/v1`),
+OpenRouter, Together, Groq, Puter's proxy, etc.
+
+---
+
+## Project layout
 
 ```
 .
-├── index.html              # The main HTML file for the application
-├── styles.css              # All CSS styles for the UI
-├── manifest.json           # Web app manifest for PWA capabilities
-├── package.json            # Project metadata and scripts
-├── server.js               # A simple Node.js server for local development
-└── js/
-    ├── puterApp.js         # Main application entry point and orchestrator
-    ├── puterUIManager.js   # Handles all UI rendering and interactions
-    ├── puterChatManager.js # Manages communication with Puter.js AI APIs for the grid view
-    ├── puterSingleChatManager.js # Manages logic for the single LLM chat mode
-    └── puterModelCapabilities.js # Defines all supported models and their configurations
+├── tap.js                    # zero-friction launcher (daemon + console)
+├── tap.command / tap.bat / tap.sh
+├── console/                  # in-browser agent cockpit (static, offline)
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js
+└── superagi/
+    ├── bin/superagi.js       # CLI entry
+    ├── config.json           # runtime, LLM, security config
+    ├── workflows/            # declarative automation flows (JSON)
+    ├── plans/   briefs/      # written by Forge and Harvest
+    ├── logs/audit.jsonl      # append-only security + tool audit
+    ├── memory/history.jsonl  # cross-session facts
+    ├── state/bridge.json     # registered app endpoints / events
+    └── src/
+        ├── agent.js          # shared agentic loop
+        ├── cli.js            # REPL + one-shot + daemon launcher
+        ├── server.js         # HTTP bridge
+        ├── llm.js            # OpenAI-compatible client + offline fallback
+        ├── tools.js          # core tool set (fs, shell, git, memory, ...)
+        ├── personas.js       # system prompts for all five agents
+        ├── workflows.js      # declarative automation engine
+        ├── util.js
+        └── skills/
+            ├── index.js
+            ├── bridge.js     # SuperAGI
+            ├── forge.js      # Genspark CoGPT
+            ├── relay.js      # Hermes808
+            ├── vanguard.js   # Viktor808
+            └── harvest.js    # OpenClaw808
 ```
 
-## Built With
+The original Puter.js multi-LLM chatbot files (`index.html`, `styles.css`,
+`js/puter*.js`, `manifest.json`, `server.js`) are preserved at the repo root.
 
-*   [**Puter.js**](https://puter.com/) - The core platform providing the AI capabilities and making this zero-backend project possible.
+---
 
-  <br>
-  <br>
-  <br>
+## Security model
 
-  
+- All operations are confined to the workspace root by default (no `..` escapes).
+- Blocked paths: `.ssh/`, `.gnupg/`, `/etc/shadow`, `*.env`.
+- Shell runs through an allowlist (`config.security.allowedShellCommands`) — add
+  binaries you want the agent to use.
+- Dangerous tools (`fs.write`, `fs.edit`, `fs.remove`, `shell.exec`,
+  `network.fetch`, `app.open`, and each skill's destructive tool) require
+  approval in the TTY, or run headless with `SUPERAGI_APPROVE=0` and the
+  auto-approve flag.
+- Viktor's port-scan / load-test tools refuse non-localhost hosts unless added
+  to `security.scanAllowlist`.
+- Secrets in tool results are redacted before they reach the audit log or LLM.
+- Every tool call and result is appended to `superagi/logs/audit.jsonl`.
 
+---
 
-<div align="center">
-  <b>Made By Krupal</b>
-</div>
+## Workflows & automation
 
+Workflows are JSON files in `superagi/workflows/`. Each step is a tool call;
+later steps can reference earlier outputs with `${steps.<id>.result.<field>}`.
 
+The included `health-check` reports pwd/git/files/disk. Add your own — they show
+up in the cockpit and via `workflow.list` / `workflow.run`.
 
+---
 
+## License
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+MIT.
